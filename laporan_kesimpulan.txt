@@ -1,0 +1,38 @@
+LAPORAN KESIMPULAN — PRAKTIKUM 8 DATA MINING KOMPREHENSIF
+================================================================
+
+1. Data bersih: 50000 baris x 19 kolom (0 missing, 0 duplikat; 312 duplikat penuh dibuang, kolom 'catatan_pribadi' di-drop karena >90% kosong).
+
+2. K-Means: k terpilih = 5 (titik siku elbow = 5; silhouette terbaik pada k = 2; silhouette k terpilih = 0.070).
+   Profil rata-rata per klaster ada di hasil/T09_profil_klaster.csv.
+
+3. Apriori : 569 itemset, 498 aturan.
+   FP-Growth: 569 itemset, 498 aturan.
+   Itemset identik: True; aturan identik: True. (min_support=0.10, lift>=1.0, confidence>=0.55)
+
+4. Tiga aturan asosiasi terkuat (urut lift):
+   - ipk=Tinggi & status=TepatWaktu & stres=Rendah  →  lamastudi=Cepat & sosmed=Rendah  (lift=3.399, conf=0.703, support=0.127)
+   - lamastudi=Cepat & sosmed=Rendah  →  ipk=Tinggi & status=TepatWaktu & stres=Rendah  (lift=3.399, conf=0.612, support=0.127)
+   - lamastudi=Cepat & stres=Rendah  →  ipk=Tinggi & sosmed=Rendah & status=TepatWaktu  (lift=3.304, conf=0.656, support=0.127)
+
+5. Akurasi model Random Forest (data uji 30%):
+   IPK        : MAE=0.2280, RMSE=0.2994, R2=0.8080
+   Lama studi : MAE=0.3210, RMSE=0.4263, R2=0.7817
+
+6. Fitur paling berpengaruh:
+   IPK        : jam_sosmed_per_hari (0.453), jam_belajar_per_hari (0.197), ipk_smt_lalu (0.093)
+   Lama studi : jam_sosmed_per_hari (0.423), jam_belajar_per_hari (0.260), pct_kehadiran (0.125)
+   Interpretasi: importance menunjukkan seberapa besar fitur menurunkan error prediksi; ini ukuran keterkaitan prediktif, bukan bukti sebab-akibat.
+
+7. Kesimpulan perilaku yang mendukung IPK tinggi / lulus cepat:
+   Korelasi dengan IPK (positif = IPK naik): jam_belajar_per_hari (+0.42), pct_kehadiran (+0.25), jam_tidur_mlm (+0.20); negatif terkuat: jam_sosmed_per_hari (-0.65), stress_level (-0.55).
+   Korelasi dengan lama studi (negatif = lulus lebih cepat): jam_belajar_per_hari (-0.46), pct_kehadiran (-0.30), jam_tidur_mlm (-0.16); positif terkuat (studi lebih lama): jam_sosmed_per_hari (+0.61), stress_level (+0.54).
+   Klaster terbaik = 1 (IPK 3.43, studi 3.99 th): sosmed 2.2 jam, tidur 8.3 jam, stres 2.6.
+   Klaster terlemah = 3 (IPK 2.31, studi 5.42 th): sosmed 6.7 jam, tidur 6.3 jam, stres 7.7.
+   Rekomendasi: batasi sosial media, tingkatkan jam belajar & kehadiran, jaga tidur cukup dan kelola stres. Catatan: ini hubungan statistik pada data simulasi, bukan bukti sebab-akibat.
+
+BONUS — prediksi skenario perilaku:
+        profil  prediksi_ipk  prediksi_lama_studi_tahun
+      Disiplin          3.96                       3.53
+  Candu sosmed          1.14                       5.96
+Umum/rata-rata          2.90                       4.56
